@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scraper Hôtels Loire-Atlantique (44) - Version Paramétrable</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 21V12L12 2l9 10v9a1 1 0 01-1 1H4a1 1 0 01-1-1z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 21v-6a1 1 0 011-1h4a1 1 0 011 1v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="15" cy="8" r="1" fill="currentColor"/>
+                    </svg>
+                    <h1>Scraper Hôtels Loire-Atlantique (44)</h1>
+                    <span class="version-badge">Version Paramétrable</span>
+                </div>
+                <nav class="navigation">
+                    <button class="nav-btn active" data-section="accueil">Accueil</button>
+                    <button class="nav-btn" data-section="configuration">Configuration</button>
+                    <button class="nav-btn" data-section="scraping">Scraping</button>
+                    <button class="nav-btn" data-section="resultats">Résultats</button>
+                    <button class="nav-btn" data-section="export">Export</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- Section Accueil -->
+            <section id="accueil" class="section active">
+                <div class="hero">
+                    <h2>Scraper Hôtels Loire-Atlantique - Version Paramétrable</h2>
+                    <p>Collectez exactement le nombre d'hôtels souhaité (10 à 500) depuis les principales plateformes de réservation de Loire-Atlantique avec un système de configuration avancé.</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="config-count">100</div>
+                            <div class="stat-label">Hôtels configurés</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">15</div>
+                            <div class="stat-label">Villes disponibles</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">4</div>
+                            <div class="stat-label">Sources de données</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">10-500</div>
+                            <div class="stat-label">Plage paramétrable</div>
+                        </div>
+                    </div>
+
+                    <div class="features-highlight">
+                        <div class="feature">
+                            <div class="feature-icon">⚙️</div>
+                            <h4>Configuration Avancée</h4>
+                            <p>Choisissez précisément le nombre d'hôtels et la répartition par étoiles</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">📊</div>
+                            <h4>Export Excel Professionnel</h4>
+                            <p>Fichier Excel formaté avec statistiques et graphiques intégrés</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">🎯</div>
+                            <h4>Données Précises</h4>
+                            <p>Génération intelligente respectant vos paramètres exacts</p>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn--primary btn--lg" onclick="switchSection('configuration')">
+                        🚀 Configurer le scraping
+                    </button>
+                </div>
+            </section>
+
+            <!-- Section Configuration -->
+            <section id="configuration" class="section">
+                <h2>Configuration du Scraping</h2>
+                
+                <div class="config-container">
+                    <!-- Nombre d'hôtels -->
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>🎯 Nombre d'Hôtels</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="slider-container">
+                                <div class="slider-display">
+                                    <span class="slider-value" id="hotel-count-display">100</span>
+                                    <span class="slider-label">hôtels</span>
+                                </div>
+                                <input type="range" id="hotel-count-slider" min="10" max="500" value="100" class="slider">
+                                <div class="slider-range">
+                                    <span>10</span>
+                                    <span>500</span>
+                                </div>
+                                <div class="estimated-time">
+                                    Temps estimé: <span id="estimated-time">~2 minutes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Distribution des étoiles -->
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>⭐ Distribution des Étoiles</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="stars-distribution">
+                                <div class="star-category">
+                                    <label>5 étoiles</label>
+                                    <input type="range" id="stars-5" min="0" max="20" value="2" class="star-slider">
+                                    <span class="star-percentage">2%</span>
+                                </div>
+                                <div class="star-category">
+                                    <label>4 étoiles</label>
+                                    <input type="range" id="stars-4" min="0" max="30" value="15" class="star-slider">
+                                    <span class="star-percentage">15%</span>
+                                </div>
+                                <div class="star-category">
+                                    <label>3 étoiles</label>
+                                    <input type="range" id="stars-3" min="0" max="50" value="38" class="star-slider">
+                                    <span class="star-percentage">38%</span>
+                                </div>
+                                <div class="star-category">
+                                    <label>2 étoiles</label>
+                                    <input type="range" id="stars-2" min="0" max="40" value="24" class="star-slider">
+                                    <span class="star-percentage">24%</span>
+                                </div>
+                                <div class="star-category">
+                                    <label>1 étoile</label>
+                                    <input type="range" id="stars-1" min="0" max="20" value="5" class="star-slider">
+                                    <span class="star-percentage">5%</span>
+                                </div>
+                                <div class="star-category">
+                                    <label>Non classé</label>
+                                    <input type="range" id="stars-0" min="0" max="30" value="16" class="star-slider">
+                                    <span class="star-percentage">16%</span>
+                                </div>
+                            </div>
+                            <div class="distribution-total">Total: <span id="total-percentage">100</span>%</div>
+                        </div>
+                    </div>
+
+                    <!-- Sélection des villes -->
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>🏘️ Villes à Inclure</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="cities-grid" id="cities-grid">
+                                <!-- Les villes seront ajoutées par JavaScript -->
+                            </div>
+                            <div class="city-actions">
+                                <button class="btn btn--secondary btn--sm" onclick="selectAllCities()">Tout sélectionner</button>
+                                <button class="btn btn--secondary btn--sm" onclick="deselectAllCities()">Tout désélectionner</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sources de données -->
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>🌐 Sources de Données</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="source-selection">
+                                <label class="source-checkbox">
+                                    <input type="checkbox" checked value="booking">
+                                    <span class="source-icon">🏨</span>
+                                    Booking.com
+                                </label>
+                                <label class="source-checkbox">
+                                    <input type="checkbox" checked value="tripadvisor">
+                                    <span class="source-icon">🦉</span>
+                                    TripAdvisor
+                                </label>
+                                <label class="source-checkbox">
+                                    <input type="checkbox" checked value="google">
+                                    <span class="source-icon">📍</span>
+                                    Google Hotels
+                                </label>
+                                <label class="source-checkbox">
+                                    <input type="checkbox" value="insee">
+                                    <span class="source-icon">🏛️</span>
+                                    Data.gouv.fr
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Actions de configuration -->
+                    <div class="config-actions">
+                        <button class="btn btn--outline" onclick="resetConfiguration()">🔄 Réinitialiser</button>
+                        <button class="btn btn--secondary" onclick="saveConfiguration()">💾 Sauvegarder Config</button>
+                        <button class="btn btn--primary btn--lg" onclick="validateAndProceed()">✅ Valider la Configuration</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Scraping -->
+            <section id="scraping" class="section">
+                <div class="scraping-header">
+                    <h2>Lancement du Scraping</h2>
+                    <div class="current-config" id="current-config">
+                        <strong>Configuration:</strong> 100 hôtels • Toutes villes • 3 sources
+                    </div>
+                </div>
+
+                <div class="scraping-container">
+                    <div class="scraping-controls">
+                        <button class="btn btn--primary btn--lg" id="start-scraping-btn" onclick="startScraping()">
+                            🚀 Lancer le Scraping
+                        </button>
+                        <button class="btn btn--outline hidden" id="stop-scraping-btn" onclick="stopScraping()">
+                            ⏹️ Arrêter
+                        </button>
+                    </div>
+
+                    <div class="progress-section hidden" id="progress-section">
+                        <div class="progress-container">
+                            <div class="progress-header">
+                                <div class="progress-info">
+                                    <span id="progress-phase">Initialisation...</span>
+                                    <span id="progress-percentage">0%</span>
+                                </div>
+                                <div class="progress-stats">
+                                    <span id="found-count">0</span> / <span id="target-count">100</span> hôtels trouvés
+                                </div>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill"></div>
+                            </div>
+                            <div class="progress-details" id="progress-details">
+                                Connexion aux sources de données...
+                            </div>
+                        </div>
+
+                        <div class="scraping-live-feed">
+                            <h4>📊 Progression en Temps Réel</h4>
+                            <div class="live-feed-content" id="live-feed">
+                                <!-- Les messages de progression apparaîtront ici -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Résultats -->
+            <section id="resultats" class="section">
+                <div class="results-header">
+                    <h2>Résultats du Scraping</h2>
+                    <div class="results-summary">
+                        <div class="results-count">
+                            <strong id="total-hotels">0</strong> hôtels trouvés
+                        </div>
+                        <div class="results-actions">
+                            <button class="btn btn--outline btn--sm" onclick="refreshResults()">🔄 Actualiser</button>
+                            <button class="btn btn--outline btn--sm" onclick="clearResults()">🗑️ Vider</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-filters">
+                    <div class="filter-search">
+                        <input type="text" class="form-control search-input" placeholder="🔍 Rechercher un hôtel..." id="search-input">
+                    </div>
+                    <div class="filter-controls">
+                        <select class="form-control" id="sort-select">
+                            <option value="nom">Trier par nom</option>
+                            <option value="ville">Trier par ville</option>
+                            <option value="etoiles">Trier par étoiles ⭐</option>
+                            <option value="note">Trier par note 📊</option>
+                            <option value="prix">Trier par prix 💰</option>
+                        </select>
+                        <select class="form-control" id="filter-ville">
+                            <option value="">Toutes les villes</option>
+                        </select>
+                        <select class="form-control" id="filter-etoiles">
+                            <option value="">Toutes catégories</option>
+                            <option value="5">5 étoiles</option>
+                            <option value="4">4 étoiles</option>
+                            <option value="3">3 étoiles</option>
+                            <option value="2">2 étoiles</option>
+                            <option value="1">1 étoile</option>
+                            <option value="0">Non classé</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="results-table" id="results-table">
+                        <thead>
+                            <tr>
+                                <th>🏨 Nom de l'Hôtel</th>
+                                <th>📍 Ville</th>
+                                <th>⭐ Classification</th>
+                                <th>💰 Prix Moyen</th>
+                                <th>📊 Note Client</th>
+                                <th>📞 Téléphone</th>
+                                <th>🛏️ Chambres</th>
+                                <th>🏷️ Source</th>
+                                <th>🗺️ Lien Google Maps</th>
+                                <th>⚙️ Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="results-tbody">
+                            <tr class="no-results">
+                                <td colspan="9" class="text-center">
+                                    <div class="empty-state">
+                                        <div class="empty-icon">🔍</div>
+                                        <h4>Aucun résultat</h4>
+                                        <p>Lancez un scraping pour voir les résultats</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination-container hidden" id="pagination-container">
+                    <div class="pagination-info">
+                        Affichage de <span id="pagination-start">1</span>-<span id="pagination-end">20</span> sur <span id="pagination-total">0</span> résultats
+                    </div>
+                    <div class="pagination-buttons">
+                        <button class="btn btn--outline btn--sm" id="prev-page" onclick="changePage(-1)">← Précédent</button>
+                        <span class="pagination-pages" id="pagination-pages"></span>
+                        <button class="btn btn--outline btn--sm" id="next-page" onclick="changePage(1)">Suivant →</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Export -->
+            <section id="export" class="section">
+                <h2>Export Professionnel</h2>
+                
+                <div class="export-grid">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>📋 Export Excel Professionnel</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="export-preview">
+                                <div class="preview-item">
+                                    <span class="preview-icon">📊</span>
+                                    <div>
+                                        <strong>Feuille principale</strong>
+                                        <p>Tous les hôtels avec formatage avancé</p>
+                                    </div>
+                                </div>
+                                <div class="preview-item">
+                                    <span class="preview-icon">📈</span>
+                                    <div>
+                                        <strong>Statistiques</strong>
+                                        <p>Graphiques et analyses détaillées</p>
+                                    </div>
+                                </div>
+                                <div class="preview-item">
+                                    <span class="preview-icon">🎨</span>
+                                    <div>
+                                        <strong>Formatage professionnel</strong>
+                                        <p>Couleurs, bordures, largeurs automatiques</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn btn--primary btn--lg" onclick="exportExcelProfessional()">
+                                📋 Générer Excel Professionnel
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>⚙️ Options d'Export</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="form-group">
+                                <label class="form-label">📋 Colonnes à exporter</label>
+                                <div class="checkbox-grid" id="export-columns">
+                                    <label><input type="checkbox" checked value="nom"> Nom</label>
+                                    <label><input type="checkbox" checked value="adresse"> Adresse complète</label>
+                                    <label><input type="checkbox" checked value="ville"> Ville</label>
+                                    <label><input type="checkbox" checked value="code_postal"> Code postal</label>
+                                    <label><input type="checkbox" checked value="etoiles"> Classification (⭐)</label>
+                                    <label><input type="checkbox" checked value="prix_moyen"> Prix moyen</label>
+                                    <label><input type="checkbox" checked value="note"> Note client</label>
+                                    <label><input type="checkbox" checked value="avis"> Nombre d'avis</label>
+                                    <label><input type="checkbox" checked value="telephone"> Téléphone</label>
+                                    <label><input type="checkbox" checked value="email"> Email</label>
+                                    <label><input type="checkbox" checked value="site_web"> Site web</label>
+                                    <label><input type="checkbox" checked value="chambres"> Nombre de chambres</label>
+                                    <label><input type="checkbox" checked value="equipements"> Équipements</label>
+                                    <label><input type="checkbox" checked value="source"> Source des données</label>
+                                    <label><input type="checkbox" checked value="google_maps_link"> Lien Google Maps</label>
+                                    <label><input type="checkbox" checked value="date_scraping"> Date de scraping</label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">📁 Format d'export</label>
+                                <select class="form-control" id="export-format">
+                                    <option value="xlsx">Excel (.xlsx) - Recommandé</option>
+                                    <option value="csv">CSV (.csv) - Standard</option>
+                                </select>
+                            </div>
+
+                            <div class="export-actions">
+                                <button class="btn btn--secondary" onclick="exportCSV()">📄 Générer CSV</button>
+                                <button class="btn btn--outline" onclick="previewExport()">👁️ Prévisualiser</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>📊 Statistiques Détaillées</h3>
+                        </div>
+                        <div class="card__body">
+                            <div id="export-stats">
+                                <div class="stats-placeholder">
+                                    <div class="placeholder-icon">📊</div>
+                                    <p>Lancez un scraping pour voir les statistiques détaillées</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="preview-container card">
+                    <div class="card__header">
+                        <h3>👁️ Prévisualisation Export</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="preview-content" id="preview-content">
+                            <div class="preview-placeholder">
+                                <div class="placeholder-icon">📋</div>
+                                <h4>Prévisualisation Excel</h4>
+                                <p>La prévisualisation apparaîtra ici après avoir configuré vos paramètres d'export</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
